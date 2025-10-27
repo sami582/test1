@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>El Pacha Restaurant - A Culinary Experience in Sousse</title>
+    <meta name="description" content="Welcome to El Pacha Restaurant in Sousse. Experience fine dining with our varied menu in both restaurant and lounge-style rooms.">
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Open+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Animation Libraries -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/typed.js/2.0.12/typed.min.js"></script>
+    <script src="https://unpkg.com/splitting@1.0.6/dist/splitting.js"></script>
+    <link href="https://unpkg.com/splitting@1.0.6/dist/splitting.css" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary-brown: #8B4513;
+            --secondary-beige: #F5F5DC;
+            --accent-green: #6B8E23;
+            --text-dark: #2C1810;
+            --text-light: #FFFFFF;
+            --background: #FEFEFE;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Open Sans', sans-serif;
+            line-height: 1.6;
+            color: var(--text-dark);
+            background-color: var(--background);
+        }
+        
+        .font-display {
+            font-family: 'Playfair Display', serif;
+        }
+        
+        /* Navigation Styles */
+        .navbar {
+            background: rgba(254, 254, 254, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(139, 69, 19, 0.1);
+            transition: all 0.3s ease;
+        }
+        
+        .navbar.scrolled {
+            background: rgba(254, 254, 254, 0.98);
+            box-shadow: 0 4px 20px rgba(139, 69, 19, 0.1);
+        }
+        
+        .nav-link {
+            color: var(--text-dark);
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        
+        .nav-link:hover {
+            color: var(--primary-brown);
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary-brown);
+            transition: width 0.3s ease;
+        }
+        
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, rgba(139, 69, 19, 0.1) 0%, rgba(245, 245, 220, 0.2) 100%);
+            min-height: 100vh;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('resources/hero-restaurant.jpg');
+            background-size: cover;
+            background-position: center;
+            z-index: -2;
+        }
+        
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(139, 69, 19, 0.3) 0%, rgba(245, 245, 220, 0.1) 100%);
+            z-index: -1;
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            text-align: center;
+            color: var(--text-light);
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+        
+        .hero-title {
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            font-weight: 700;
+            margin-bottom: 1rem;
+            opacity: 0;
+            transform: translateY(30px);
+        }
+        
+        .hero-subtitle {
+            font-size: clamp(1.2rem, 2.5vw, 1.8rem);
+            font-weight: 300;
+            margin-bottom: 2rem;
+            opacity: 0;
+            transform: translateY(30px);
+        }
+        
+        .hero-description {
+            font-size: clamp(1rem, 2vw, 1.2rem);
+            max-width: 600px;
+            margin: 0 auto 3rem;
+            opacity: 0;
+            transform: translateY(30px);
+        }
+        
+        /* Button Styles */
+        .btn {
+            display: inline-block;
+            padding: 12px 32px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .btn-primary {
+            background: var(--primary-brown);
+            color: var(--text-light);
+            box-shadow: 0 4px 15px rgba(139, 69, 19, 0.3);
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(139, 69, 19, 0.4);
+        }
+        
+        .btn-secondary {
+            background: var(--secondary-beige);
+            color: var(--primary-brown);
+            border: 2px solid var(--primary-brown);
+            margin-left: 1rem;
+        }
+        
+        .btn-secondary:hover {
+            background: var(--primary-brown);
+            color: var(--text-light);
+            transform: translateY(-2px);
+        }
+        
+        /* Section Styles */
+        .section {
+            padding: 80px 0;
+            opacity: 0;
+            transform: translateY(30px);
+        }
+        
+        .section-title {
+            font-size: clamp(2rem, 4vw, 3rem);
+            font-weight: 600;
+            text-align: center;
+            margin-bottom: 3rem;
+            color: var(--primary-brown);
+        }
+        
+        .section-subtitle {
+            font-size: 1.2rem;
+            text-align: center;
+            max-width: 600px;
+            margin: 0 auto 4rem;
+            color: var(--text-dark);
+            opacity: 0.8;
+        }
+        
+        /* Video Gallery */
+        .video-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 4rem;
+        }
+        
+        .video-item {
+            position: relative;
+            aspect-ratio: 16/9;
+            background: #000;
+            border-radius: 12px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .video-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(139, 69, 19, 0.3);
+        }
+        
+        .video-placeholder {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: var(--text-light);
+            text-align: center;
+        }
+        
+        .play-button {
+            width: 60px;
+            height: 60px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1rem;
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+        }
+        
+        .play-button i {
+            font-size: 1.5rem;
+            margin-left: 4px;
+        }
+        
+        /* Cloudinary Video Styling */
+        .cloudinary-video {
+            width: 100%;
+            height: 100%;
+            border-radius: 12px;
+        }
+        
+        /* Featured Dishes */
+        .dishes-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+        
+        .dish-card {
+            background: white;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 8px 25px rgba(139, 69, 19, 0.1);
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        
+        .dish-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(139, 69, 19, 0.2);
+        }
+        
+        .dish-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            transition: all 0.3s ease;
+        }
+        
+        .dish-card:hover .dish-image {
+            transform: scale(1.05);
+        }
+        
+        .dish-content {
+            padding: 1.5rem;
+        }
+        
+        .dish-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--primary-brown);
+        }
+        
+        .dish-description {
+            color: var(--text-dark);
+            opacity: 0.8;
+            margin-bottom: 1rem;
+            font-size: 0.95rem;
+        }
+        
+        .dish-price {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--accent-green);
+        }
+        
+        /* Story Section */
+        .story-section {
+            background: linear-gradient(135deg, var(--secondary-beige) 0%, rgba(139, 69, 19, 0.05) 100%);
+        }
+        
+        .story-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+        
+        .story-text {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: var(--text-dark);
+        }
+        
+        .story-image {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+            border-radius: 16px;
+            box-shadow: 0 15px 35px rgba(139, 69, 19, 0.2);
+        }
+        
+        /* Footer */
+        .footer {
+            background: var(--primary-brown);
+            color: var(--text-light);
+            padding: 3rem 0 2rem;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+        
+        .footer-section h3 {
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+        
+        .footer-section p, .footer-section a {
+            color: rgba(255, 255, 255, 0.9);
+            text-decoration: none;
+            margin-bottom: 0.5rem;
+            display: block;
+            transition: color 0.3s ease;
+        }
+        
+        .footer-section a:hover {
+            color: var(--secondary-beige);
+        }
+        
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+            color: rgba(255, 255, 255, 0.7);
+        }
+        
+        /* Mobile Styles */
+        @media (max-width: 768px) {
+            .hero-content {
+                padding: 0 1rem;
+            }
+            
+            .btn-secondary {
+                margin-left: 0;
+                margin-top: 1rem;
+            }
+            
+            .story-content {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+            
+            .section {
+                padding: 60px 0;
+            }
+        }
+        
+        /* Animation Classes */
+        .fade-in {
+            opacity: 1 !important;
+            transform: translateY(0) !important;
+        }
+        
+        /* Video Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .modal-content {
+            position: relative;
+            width: 90%;
+            max-width: 800px;
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+        }
+        
+        .modal-close {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            color: white;
+            font-size: 2rem;
+            cursor: pointer;
+            z-index: 1001;
+        }
+        
+        .modal-video {
+            width: 100%;
+            height: 450px;
+            background: #000;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar fixed top-0 left-0 right-0 z-50">
+        <div class="container mx-auto px-6 py-4">
+            <div class="flex items-center justify-between">
+                <div class="font-display text-2xl font-bold text-primary-brown">
+                    El Pacha
+                </div>
+                
+                <!-- Desktop Navigation -->
+                <div class="hidden md:flex space-x-8">
+                    <a href="index.html" class="nav-link">Home</a>
+                    <a href="about.html" class="nav-link">About</a>
+                    <a href="menu.html" class="nav-link">Menu</a>
+                    <a href="gallery.html" class="nav-link">Gallery</a>
+                    <a href="contact.html" class="nav-link">Contact</a>
+                    <a href="reservation.html" class="nav-link">Reservations</a>
+                </div>
+                
+                <!-- Mobile Menu Button -->
+                <button class="md:hidden text-primary-brown" id="mobile-menu-btn">
+                    <i class="fas fa-bars text-2xl"></i>
+                </button>
+            </div>
+            
+            <!-- Mobile Navigation -->
+            <div class="md:hidden hidden mt-4 pb-4" id="mobile-menu">
+                <div class="flex flex-col space-y-4">
+                    <a href="index.html" class="nav-link">Home</a>
+                    <a href="about.html" class="nav-link">About</a>
+                    <a href="menu.html" class="nav-link">Menu</a>
+                    <a href="gallery.html" class="nav-link">Gallery</a>
+                    <a href="contact.html" class="nav-link">Contact</a>
+                    <a href="reservation.html" class="nav-link">Reservations</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero flex items-center justify-center">
+        <div class="hero-bg"></div>
+        <div class="hero-overlay"></div>
+        <div class="hero-content container mx-auto px-6">
+            <h1 class="hero-title font-display">El Pacha Restaurant</h1>
+            <div class="hero-subtitle" id="typed-text"></div>
+            <p class="hero-description">
+                Welcome to El Pacha Restaurant located in Sousse. The restaurant has two rooms, 
+                one restaurant-style and the other lounge-style, as well as a varied menu.
+            </p>
+            <div class="hero-buttons">
+                <a href="menu.html" class="btn btn-primary">View Our Menu</a>
+                <a href="reservation.html" class="btn btn-secondary">Book a Table</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Video Gallery Section -->
+    <section class="section container mx-auto px-6">
+        <h2 class="section-title font-display">Video Gallery</h2>
+        <p class="section-subtitle">
+            Experience the ambiance and culinary artistry of El Pacha through our video collection
+        </p>
+        
+        <div class="video-grid">
+            <!-- Cloudinary Video - This will now work perfectly! -->
+            <div class="video-item">
+                <iframe
+                    src="https://player.cloudinary.com/embed/?cloud_name=dyvvabtmo&public_id=Snaptik_7462802373002415365_Hd_dxezme&profile=cld-default"
+                    class="cloudinary-video"
+                    allow="autoplay; fullscreen; encrypted-media; picture-in-picture"
+                    allowfullscreen
+                    frameborder="0">
+                </iframe>
+            </div>
+            
+            <!-- Video 2 Placeholder -->
+            <div class="video-item">
+                <div class="video-placeholder">
+                    <div class="play-button">
+                        <i class="fas fa-play"></i>
+                    </div>
+                    <h3>Culinary Journey</h3>
+                    <p>Behind the scenes in our kitchen</p>
+                </div>
+            </div>
+            
+            <!-- Video 3 Placeholder -->
+            <div class="video-item">
+                <div class="video-placeholder">
+                    <div class="play-button">
+                        <i class="fas fa-play"></i>
+                    </div>
+                    <h3>Signature Dishes</h3>
+                    <p>Our most celebrated creations</p>
+                </div>
+            </div>
+            
+            <!-- Video 4 Placeholder -->
+            <div class="video-item">
+                <div class="video-placeholder">
+                    <div class="play-button">
+                        <i class="fas fa-play"></i>
+                    </div>
+                    <h3>Customer Experience</h3>
+                    <p>Hear from our valued guests</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Dishes Section -->
+    <section class="section container mx-auto px-6">
+        <h2 class="section-title font-display">Featured Dishes</h2>
+        <p class="section-subtitle">
+            Discover our most popular and signature creations
+        </p>
+        
+        <div class="dishes-grid">
+            <div class="dish-card">
+                <img src="https://kimi-web-img.moonshot.cn/img/www.gempierseafood.com.au/013fe1de68fcec6066c28a8d516c9a6be14425ef.jpg" alt="Crevette Tempura" class="dish-image">
+                <div class="dish-content">
+                    <h3 class="dish-title">Crevette Tempura</h3>
+                    <p class="dish-description">Crispy tempura shrimp served with our special sauce</p>
+                    <div class="dish-price">45.000 Dt</div>
+                </div>
+            </div>
+            
+            <div class="dish-card">
+                <img src="https://kimi-web-img.moonshot.cn/img/cdn.i-scmp.com/5be90e377cc7d9fb33cf9eba30f3363bf6f5c5e5.jpg" alt="Filet de Boeuf" class="dish-image">
+                <div class="dish-content">
+                    <h3 class="dish-title">Filet de Boeuf</h3>
+                    <p class="dish-description">Premium beef fillet with your choice of sauce</p>
+                    <div class="dish-price">56.000 Dt</div>
+                </div>
+            </div>
+            
+            <div class="dish-card">
+                <img src="https://kimi-web-img.moonshot.cn/img/thumbs.dreamstime.com/df138ea8e9a0867b8495af5c841af2579be1c608.jpg" alt="Paella Valencienne" class="dish-image">
+                <div class="dish-content">
+                    <h3 class="dish-title">Paella Valencienne</h3>
+                    <p class="dish-description">Traditional Spanish paella with seafood and saffron</p>
+                    <div class="dish-price">80.000 Dt</div>
+                </div>
+            </div>
+            
+            <div class="dish-card">
+                <img src="https://kimi-web-img.moonshot.cn/img/www.southernliving.com/abed8d51fb8f6a1ad65b42cea4e3642dc7742058.jpg" alt="Tartare de Saumon" class="dish-image">
+                <div class="dish-content">
+                    <h3 class="dish-title">Tartare de Saumon</h3>
+                    <p class="dish-description">Fresh salmon tartare with herbs and citrus</p>
+                    <div class="dish-price">35.000 Dt</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Story Section -->
+    <section class="story-section section">
+        <div class="container mx-auto px-6">
+            <h2 class="section-title font-display">Our Story</h2>
+            
+            <div class="story-content">
+                <div class="story-text">
+                    <p class="mb-4">
+                        Welcome to El Pacha Restaurant, where culinary excellence meets Tunisian hospitality 
+                        in the heart of Sousse. Our restaurant features two distinct dining experiences - 
+                        a formal restaurant-style room and a relaxed lounge-style area.
+                    </p>
+                    <p class="mb-4">
+                        We are dedicated to providing an unforgettable dining experience with a perfect 
+                        blend of traditional Tunisian flavors and contemporary culinary techniques. 
+                        Our varied menu caters to all tastes, from fresh seafood to premium meats.
+                    </p>
+                    <p>
+                        Whether you're celebrating a special occasion or enjoying a casual meal, 
+                        El Pacha Restaurant offers the perfect ambiance for every dining experience.
+                    </p>
+                    
+                    <a href="about.html" class="btn btn-primary mt-6 inline-block">Learn More About Us</a>
+                </div>
+                
+                <div>
+                    <img src="https://kimi-web-img.moonshot.cn/img/images.squarespace-cdn.com/ba286b57327cd95dcb41a3c9677a8d5abf834079.jpg" alt="Restaurant Interior" class="story-image">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container mx-auto px-6">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>El Pacha Restaurant</h3>
+                    <p>A Culinary Experience in Sousse</p>
+                    <p>RJQM+494, Sousse</p>
+                    <p>Phone: +216 23 553 443</p>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Opening Hours</h3>
+                    <p>Monday: 10 AM – 11:30 PM</p>
+                    <p>Tuesday - Thursday: 10 AM – 12 AM</p>
+                    <p>Friday: 10 AM – 11:30 PM</p>
+                    <p>Saturday: 10 AM – 12 AM</p>
+                    <p>Sunday: 11:30 AM – 12 AM</p>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Connect With Us</h3>
+                    <a href="https://www.facebook.com/RestaurantleBecha/" target="_blank">
+                        <i class="fab fa-facebook"></i> Facebook
+                    </a>
+                    <a href="contact.html">Contact Information</a>
+                    <a href="reservation.html">Make a Reservation</a>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2024 El Pacha Restaurant. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Simple JavaScript for mobile menu
+        document.addEventListener('DOMContentLoaded', function() {
+            const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            
+            if (mobileMenuBtn) {
+                mobileMenuBtn.addEventListener('click', function() {
+                    mobileMenu.classList.toggle('hidden');
+                });
+            }
+            
+            // Navbar scroll effect
+            window.addEventListener('scroll', function() {
+                const navbar = document.querySelector('.navbar');
+                if (window.scrollY > 50) {
+                    navbar.classList.add('scrolled');
+                } else {
+                    navbar.classList.remove('scrolled');
+                }
+            });
+            
+            // Typed.js animation
+            if (document.getElementById('typed-text')) {
+                new Typed('#typed-text', {
+                    strings: ['A Culinary Experience', 'Fine Dining in Sousse', 'Two Unique Atmospheres'],
+                    typeSpeed: 50,
+                    backSpeed: 30,
+                    backDelay: 2000,
+                    loop: true
+                });
+            }
+            
+            // Fade in animations
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+            
+            const observer = new IntersectionObserver(function(entries) {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('fade-in');
+                    }
+                });
+            }, observerOptions);
+            
+            // Observe all sections
+            document.querySelectorAll('.section, .hero-title, .hero-subtitle, .hero-description').forEach(el => {
+                observer.observe(el);
+            });
+        });
+    </script>
+</body>
+</html>

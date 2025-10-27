@@ -1,0 +1,1083 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Menu - El Pacha Restaurant</title>
+    <meta name="description" content="Explore our complete menu featuring appetizers, poultry, pasta, specialties, meats, fish, and beverages at El Pacha Restaurant in Sousse.">
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Open+Sans:wght@300;400;500;600&family=Crimson+Text:wght@400;600&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Animation Libraries -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+    <script src="https://unpkg.com/splitting@1.0.6/dist/splitting.js"></script>
+    <link href="https://unpkg.com/splitting@1.0.6/dist/splitting.css" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary-brown: #8B4513;
+            --secondary-beige: #F5F5DC;
+            --accent-green: #6B8E23;
+            --text-dark: #2C1810;
+            --text-light: #FFFFFF;
+            --background: #FEFEFE;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Open Sans', sans-serif;
+            line-height: 1.6;
+            color: var(--text-dark);
+            background-color: var(--background);
+        }
+        
+        .font-display {
+            font-family: 'Playfair Display', serif;
+        }
+        
+        .font-accent {
+            font-family: 'Crimson Text', serif;
+        }
+        
+        /* Navigation Styles */
+        .navbar {
+            background: rgba(254, 254, 254, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(139, 69, 19, 0.1);
+            transition: all 0.3s ease;
+        }
+        
+        .navbar.scrolled {
+            background: rgba(254, 254, 254, 0.98);
+            box-shadow: 0 4px 20px rgba(139, 69, 19, 0.1);
+        }
+        
+        .nav-link {
+            color: var(--text-dark);
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        
+        .nav-link:hover {
+            color: var(--primary-brown);
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary-brown);
+            transition: width 0.3s ease;
+        }
+        
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        
+        .nav-link.active {
+            color: var(--primary-brown);
+        }
+        
+        .nav-link.active::after {
+            width: 100%;
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, rgba(139, 69, 19, 0.1) 0%, rgba(245, 245, 220, 0.2) 100%);
+            height: 50vh;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            overflow: hidden;
+        }
+        
+        .hero-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('https://kimi-web-img.moonshot.cn/img/img.delicious.com.au/7b63ca79ed879948bc0622c0cee1c7b1e52eb53d.jpg');
+            background-size: cover;
+            background-position: center;
+            z-index: -2;
+        }
+        
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(139, 69, 19, 0.4) 0%, rgba(245, 245, 220, 0.2) 100%);
+            z-index: -1;
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            color: var(--text-light);
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+        
+        .hero-title {
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+        
+        .hero-subtitle {
+            font-size: clamp(1.2rem, 2.5vw, 1.8rem);
+            font-weight: 300;
+        }
+        
+        /* Menu Navigation */
+        .menu-nav {
+            background: var(--secondary-beige);
+            padding: 1rem 0;
+            position: sticky;
+            top: 80px;
+            z-index: 40;
+            border-bottom: 1px solid rgba(139, 69, 19, 0.1);
+        }
+        
+        .menu-nav-container {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+        
+        .menu-nav-item {
+            padding: 0.5rem 1.5rem;
+            background: white;
+            border: 2px solid var(--primary-brown);
+            border-radius: 25px;
+            color: var(--primary-brown);
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .menu-nav-item:hover, .menu-nav-item.active {
+            background: var(--primary-brown);
+            color: var(--text-light);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(139, 69, 19, 0.3);
+        }
+        
+        /* Menu Section */
+        .menu-section {
+            padding: 60px 0;
+            opacity: 0;
+            transform: translateY(30px);
+        }
+        
+        .menu-category {
+            margin-bottom: 4rem;
+            scroll-margin-top: 120px;
+        }
+        
+        .category-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--primary-brown);
+            text-align: center;
+            margin-bottom: 3rem;
+            position: relative;
+        }
+        
+        .category-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background: linear-gradient(135deg, var(--primary-brown), var(--accent-green));
+            border-radius: 2px;
+        }
+        
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(500px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .menu-item {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(139, 69, 19, 0.1);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .menu-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: linear-gradient(135deg, var(--primary-brown), var(--accent-green));
+            transform: scaleY(0);
+            transition: transform 0.3s ease;
+        }
+        
+        .menu-item:hover::before {
+            transform: scaleY(1);
+        }
+        
+        .menu-item:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(139, 69, 19, 0.2);
+        }
+        
+        .menu-item-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 0.5rem;
+        }
+        
+        .menu-item-name {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: var(--primary-brown);
+            font-family: 'Crimson Text', serif;
+            flex: 1;
+            margin-right: 1rem;
+        }
+        
+        .menu-item-price {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--accent-green);
+            white-space: nowrap;
+        }
+        
+        .menu-item-description {
+            color: var(--text-dark);
+            opacity: 0.8;
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+        
+        /* Special Items */
+        .special-item {
+            background: linear-gradient(135deg, rgba(139, 69, 19, 0.05) 0%, rgba(245, 245, 220, 0.3) 100%);
+            border: 2px solid var(--primary-brown);
+            position: relative;
+        }
+        
+        .special-badge {
+            position: absolute;
+            top: -10px;
+            right: 20px;
+            background: var(--accent-green);
+            color: var(--text-light);
+            padding: 0.3rem 1rem;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+        
+        /* Beverages Section */
+        .beverages-section {
+            text-align: center;
+            padding: 4rem 2rem;
+            background: linear-gradient(135deg, var(--secondary-beige) 0%, rgba(139, 69, 19, 0.05) 100%);
+            border-radius: 20px;
+            margin: 2rem 0;
+        }
+        
+        .beverages-icon {
+            font-size: 4rem;
+            color: var(--primary-brown);
+            margin-bottom: 1.5rem;
+        }
+        
+        .beverages-title {
+            font-size: 2rem;
+            color: var(--primary-brown);
+            margin-bottom: 1rem;
+        }
+        
+        .beverages-text {
+            font-size: 1.2rem;
+            color: var(--text-dark);
+            opacity: 0.8;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        /* Footer */
+        .footer {
+            background: var(--primary-brown);
+            color: var(--text-light);
+            padding: 3rem 0 2rem;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+        
+        .footer-section h3 {
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+        
+        .footer-section p, .footer-section a {
+            color: rgba(255, 255, 255, 0.9);
+            text-decoration: none;
+            margin-bottom: 0.5rem;
+            display: block;
+            transition: color 0.3s ease;
+        }
+        
+        .footer-section a:hover {
+            color: var(--secondary-beige);
+        }
+        
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+            color: rgba(255, 255, 255, 0.7);
+        }
+        
+        /* Mobile Styles */
+        @media (max-width: 768px) {
+            .menu-grid {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+            }
+            
+            .menu-item {
+                padding: 1rem;
+            }
+            
+            .menu-nav {
+                top: 70px;
+            }
+            
+            .menu-nav-container {
+                justify-content: flex-start;
+                overflow-x: auto;
+                padding: 0 1rem;
+            }
+            
+            .category-title {
+                font-size: 2rem;
+            }
+        }
+        
+        /* Animation Classes */
+        .fade-in {
+            opacity: 1 !important;
+            transform: translateY(0) !important;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar fixed top-0 left-0 right-0 z-50">
+        <div class="container mx-auto px-6 py-4">
+            <div class="flex items-center justify-between">
+                <div class="font-display text-2xl font-bold text-primary-brown">
+                    <a href="index.html">El Pacha</a>
+                </div>
+                
+                <!-- Desktop Navigation -->
+                <div class="hidden md:flex space-x-8">
+                    <a href="index.html" class="nav-link">Home</a>
+                    <a href="about.html" class="nav-link">About</a>
+                    <a href="menu.html" class="nav-link active">Menu</a>
+                    <a href="gallery.html" class="nav-link">Gallery</a>
+                    <a href="contact.html" class="nav-link">Contact</a>
+                    <a href="reservation.html" class="nav-link">Reservations</a>
+                </div>
+                
+                <!-- Mobile Menu Button -->
+                <button class="md:hidden text-primary-brown" id="mobile-menu-btn">
+                    <i class="fas fa-bars text-2xl"></i>
+                </button>
+            </div>
+            
+            <!-- Mobile Navigation -->
+            <div class="md:hidden hidden mt-4 pb-4" id="mobile-menu">
+                <div class="flex flex-col space-y-4">
+                    <a href="index.html" class="nav-link">Home</a>
+                    <a href="about.html" class="nav-link">About</a>
+                    <a href="menu.html" class="nav-link active">Menu</a>
+                    <a href="gallery.html" class="nav-link">Gallery</a>
+                    <a href="contact.html" class="nav-link">Contact</a>
+                    <a href="reservation.html" class="nav-link">Reservations</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-bg"></div>
+        <div class="hero-overlay"></div>
+        <div class="hero-content container mx-auto px-6">
+            <h1 class="hero-title font-display">Our Menu</h1>
+            <p class="hero-subtitle">A Culinary Journey of Flavors</p>
+        </div>
+    </section>
+
+    <!-- Menu Navigation -->
+    <nav class="menu-nav">
+        <div class="container mx-auto px-6">
+            <div class="menu-nav-container">
+                <a href="#entrees" class="menu-nav-item">Les Entrées</a>
+                <a href="#volaille" class="menu-nav-item">Volaille</a>
+                <a href="#pates" class="menu-nav-item">Les Pâtes</a>
+                <a href="#specialites" class="menu-nav-item">Spécialités</a>
+                <a href="#viandes" class="menu-nav-item">Viandes</a>
+                <a href="#poissons" class="menu-nav-item">Poissons</a>
+                <a href="#boissons" class="menu-nav-item">Boissons</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Menu Sections -->
+    <main class="menu-section container mx-auto px-6">
+        <!-- Les Entrées -->
+        <section id="entrees" class="menu-category">
+            <h2 class="category-title font-display">Les Entrées</h2>
+            <div class="menu-grid">
+                <div class="menu-item">
+                    <div class="menu-item-header">
+                        <h3 class="menu-item-name">Crevette tempura 7 pcs</h3>
+                        <span class="menu-item-price">45.000 Dt</span>
+                    </div>
+                    <p class="menu-item-description">Crispy tempura shrimp served with our special sauce</p>
+                </div>
+                
+                <div class="menu-item">
+                    <div class="menu-item-header">
+                        <h3 class="menu-item-name">Salade césar au poulet</h3>
+                        <span class="menu-item-price">28.000 Dt</span>
+                    </div>
+                    <p class="menu-item-description">Classic Caesar salad with grilled chicken</p>
+                </div>
+                
+                <div class="menu-item">
+                    <div class="menu-item-header">
+                        <h3 class="menu-item-name">Salade césar au crevette</h3>
+                        <span class="menu-item-price">32.000 Dt</span>
+                    </div>
+                    <p class="menu-item-description">Caesar salad with fresh shrimp</p>
+                </div>
+                
+                <div class="menu-item">
+                    <div class="menu-item-header">
+                        <h3 class="menu-item-name">Tartare de saumon</h3>
+                        <span class="menu-item-price">35.000 Dt</span>
+                    </div>
+                    <p class="menu-item-description">Fresh salmon tartare with herbs and citrus</p>
+                </div>
+                
+                <div class="menu-item">
+                    <div class="menu-item-header">
+                        <h3 class="menu-item-name">Poulpe sautée</h3>
+                        <span class="menu-item-price">52.000 Dt</span>
+                    </div>
+                    <p class="menu-item-description">Sautéed octopus with Mediterranean herbs</p>
+                </div>
+                
+                <div class="menu-item">
+                    <div class="menu-item-header">
+                        <h3 class="menu-item-name">Poulpe grillé</h3>
+                        <span class="menu-item-price">52.000 Dt</span>
+                    </div>
+                    <p class="menu-item-description">Grilled octopus with olive oil and lemon</p>
+                </div>
+                
+                <div class="menu-item special-item">
+                    <div class="special-badge">Chef's Special</div>
+                    <div class="menu-item-header">
+                        <h3 class="menu-item-name">Oeuf de seiche flambé</h3>
+                        <span class="menu-item-price">60.000 Dt</span>
+                    </div>
+                    <p class="menu-item-description">Cuttlefish eggs flambéed with honey and ginger marinade</p>
+                </div>
+                
+                <div class="menu-item">
+                    <div class="menu-item-header">
+                        <h3 class="menu-item-name">Coquillage au choix</h3>
+                        <span class="menu-item-price">35.000 Dt</span>
+                    </div>
+                    <p class="menu-item-description">Choice of shellfish (subject to availability)</p>
+                </div>
+                
+                <div class="menu-item">
+                    <div class="menu-item-header">
+                        <h3 class="menu-item-name">Assiette burrata pesto</h3>
+                        <span class="menu-item-price">28.000 Dt</span>
+                    </div>
+                    <p class="menu-item-description">Burrata cheese platter with pesto</p>
+                </div>
+                
+                <div class="menu-item">
+                    <div class="menu-item-header">
+                        <h3 class="menu-item-name">Sèche grillée</h3>
+                        <span class="menu-item-price">42.000 Dt</span>
+                    </div>
+                    <p class="menu-item-description">Grilled cuttlefish with grilled vegetables</p>
+                </div>
+                
+                <div class="menu-item">
+                    <div class="menu-item-header">
+                        <h3 class="menu-item-name">Chevrette sautée à l'ail</h3>
+                        <span class="menu-item-price">42.000 Dt</span>
+                    </div>
+                    <p class="menu-item-description">Sautéed shrimp with garlic</p>
+                </div>
+                
+                <div class="menu-item">
+                    <div class="menu-item-header">
+                        <h3 class="menu-item-name">Crevette pannée à l'amande</h3>
+                        <span class="menu-item-price">52.000 Dt</span>
+                    </div>
+                    <p class="menu-item-description">Almond-crusted shrimp</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Volaille -->
+        <section id="volaille" class="menu-category">
+            <h2 class="category-title font-display">Volaille</h2>
+            <div class="menu-grid">
+                <div class="menu-item">
+                    <div class="menu-item-header">
+                        <h3 class="menu-item-name">Suprême de poulet sauce au choix</h3>
+                        <span class="menu-item-price">36.000 Dt</span>
+                    </div>
+                    <p class="menu-item-description">Chicken supreme with choice of sauce</p>
+                </div>
+                
+                <div class="menu-item">
+                    <div class="menu-item-header">
+                        <h3 class="menu-item-name">Blanc de poulet à la crème de parmesan</h3>
+                        <span class="menu-item-price">38.000 Dt</span>
+                    </div>
+                    <p class="menu-item-description">Chicken breast with parmesan cream sauce</p>
+                </div>
+                
+                <div class="menu-item">
+                    <div class="menu-item-header">
+                        <h3 class="menu-item-name">Émincée d'escalope au raisin sec et gingembre</h3>
+                        <span class="menu-item-price">32.000 Dt</span>
+                    </div>
+                    <p class="menu-item-description">Sliced escalope with raisins and ginger</p>
+                </div>
+                
+                <div class="menu-item">
+                    <div class="menu-item-header">
+                        <h3 class="menu-item-name">Blanc de poulet curry fruits secs</h3>
+                        <span class="menu-item-price">34.000 Dt</span>
+                    </div>
+                    <p class="menu-item-description">Chicken breast with curry and dried fruits</p>
+                </div>
+                
+                <div class="menu-item">
+                    <div class="menu-item-header">
+                        <h3 class="menu-item-name">Cordon bleu</h3>
+                        <span class="menu-item-price">36.000 Dt</span>
+                    </div>
+                    <p class="menu-item-description">Classic cordon bleu with ham and cheese</p>
+                </div>
+                
+                <div class="menu-item">
+                    <div class="menu-item-header">
+                        <h3 class="menu-item-name">Escalope panée</h3>
+                        <span class="menu-item-price">34.000 Dt</span>
+                    </div>
+                    <p class="menu-item-description">Breaded escalope</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Les Pâtes -->
+        <section id="pates" class="menu-category">
+            <h2 class="category-title font-display">Les Pâtes</h2>
+            <div class="menu-grid">
+                <div class="menu-item">
+                    <div class="menu-item-header">
+                        <h3 class="menu-item-name">Spaghetti fruit de mer</h3>
+                        <span class="menu-item-price">46.000 Dt</span>
+                    </div>
+                    <p class="menu-item-description">Spaghetti with seafood</p>
+                </div>
+                
+                <div class="menu-item">
+                    <div class="menu-item-header">
+                        <h3 class="menu-item-name">Penne au crevette sauce rosée</h3>
+                        <span class="menu-item-price">48.000 Dt</span>
+                    </div>
+                    <p class="menu-item-description">Penne with shrimp in pink sauce</p>
+                </div>
+                
+                <div class="menu-item">
+                    <div class="menu-item-header">
+                        <h3 class="menu-item-name">Penne au crevette sauce pesto et pignon</h3>
+                        <span class="menu-item-price">46.000 Dt</span>
+                    </div>
+                    <p class="menu-item-description">Penne with shrimp, pesto, and pine nuts</p>
+                </div>
+                
+                <div class="menu-item">
+                    <div class="menu-item-header">
+                        <h3 class="menu-item-name">Ravioli au saumon fumée et crevette</h3>
+                        <span class="menu-item-price">50.000 Dt</span>
+                    </div>
+                    <p class="menu-item-description">Ravioli with smoked salmon and shrimp</p>
+                </div>
+                
+                <div class="menu-item">
+                    <div class="menu-item-header">
+                        <h3 class="menu-item-name">Ravioli à la viande</h3>
+                        <span class="menu-item-price">32.000 Dt</span>
+                    </div>
+                    <p class="menu-item-description">Meat ravioli</p>
+                </div>
+                
+                <div class="menu-item">
+                    <div class="menu-item-header">
+                        <h3 class="menu-item-name">Ravioli ricotta au épinard</h3>
+                        <span class="menu-item-price">28.000 Dt</span>
+                    </div>
+                    <p class="menu-item-description">Ricotta and spinach ravioli</p>
+                </div>
+                
+                <div class="menu-item">
+                    <div class="menu-item-header">
+                        <h3 class="menu-item-name">Ravioli quatre fromage</h3>
+                        <span class="menu-item-price">32.000 Dt</span>
+                    </div>
+                    <p class="menu-item-description">Four cheese ravioli</p>
+                </div>
+                
+                <div class="menu-item">
+                    <div class="menu-item-header">
+                        <h3 class="menu-item-name">Risotto au crevette</h3>
+                        <span class="menu-item-price">45.000 Dt</span>
+                    </div>
+                    <p class="menu-item-description">Shrimp risotto</p>
+                </div>
+                
+                <div class="menu-item">
+                    <div class="menu-item-header">
+                        <h3 class="menu-item-name">Risotto fruit de mer</h3>
+                        <span class="menu-item-price">48.000 Dt</span>
+                    </div>
+                    <p class="menu-item-description">Seafood risotto</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Spécialités El Pacha -->
+        <section id="specialites" class="menu-category">
+            <h2 class="category-title font-display">Spécialité El Pacha</h2>
+            <div class="menu-grid">
+                <div class="menu-item special-item">
+                    <div class="special-badge">Signature Dish</div>
+                    <div class="menu-item-header">
+                        <h3 class="menu-item-name">Sélection de viande 2 pax</h3>
+                        <span class="menu-item-price">140.000 Dt</span>
+                    </div>
+                    <p class="menu-item-description">Meat selection for 2 persons</p>
+                </div>
+                
+                <div class="menu-item">
+                    <div class="menu-item-header">
+                        <h3 class="menu-item-name">Angeau à la gergoulette</h3>
+                        <span class="menu-item-price">90.000 Dt</span>
+                    </div>
+                    <p class="menu-item-description">Lamb in traditional clay pot</p>
+                </div>
+                
+                <div class="menu-item">
+                    <div class="menu-item-header">
+                        <h3 class="menu-item-name">Calamar farcie</h3>
+                        <span class="menu-item-price">50.000 Dt</span>
+                    </div>
+                    <p class="menu-item-description">Stuffed calamari</p>
+                </div>
+                
+                <div class="menu-item">
+                    <div class="menu-item-header">
+                        <h3 class="menu-item-name">Planche charcuterie fromage</h3>
+                        <span class="menu-item-price">56.000 Dt</span>
+                    </div>
+                    <p class="menu-item-description">Charcuterie and cheese platter</p>
+                </div>
+                
+                <div class="menu-item">
+                    <div class="menu-item-header">
+                        <h3 class="menu-item-name">Planche fromage français</h3>
+                        <span class="menu-item-price">40.000 Dt</span>
+                    </div>
+                    <p class="menu-item-description">French cheese platter</p>
+                </div>
+                
+                <div class="menu-item special-item">
+                    <div class="special-badge">House Special</div>
+                    <div class="menu-item-header">
+                        <h3 class="menu-item-name">Paella valencienne</h3>
+                        <span class="menu-item-price">80.000 Dt</span>
+                    </div>
+                    <p class="menu-item-description">Traditional Valencian paella</p>
+                </div>
+                
+                <div class="menu-item">
+                    <div class="menu-item-header">
+                        <h3 class="menu-item-name">Couscous au crevette</h3>
+                        <span class="menu-item-price">50.000 Dt</span>
+                    </div>
+                    <p class="menu-item-description">Couscous with shrimp</p>
+                </div>
+                
+                <div class="menu-item">
+                    <div class="menu-item-header">
+                        <h3 class="menu-item-name">Couscous au viande</h3>
+                        <span class="menu-item-price">45.000 Dt</span>
+                    </div>
+                    <p class="menu-item-description">Couscous with meat</p>
+                </div>
+                
+                <div class="menu-item">
+                    <div class="menu-item-header">
+                        <h3 class="menu-item-name">Couscous au mérou</h3>
+                        <span class="menu-item-price">50.000 Dt</span>
+                    </div>
+                    <p class="menu-item-description">Couscous with grouper</p>
+                </div>
+                
+                <div class="menu-item">
+                    <div class="menu-item-header">
+                        <h3 class="menu-item-name">Couscous royale</h3>
+                        <span class="menu-item-price">60.000 Dt</span>
+                    </div>
+                    <p class="menu-item-description">Royal couscous with mixed meats</p>
+                </div>
+                
+                <div class="menu-item">
+                    <div class="menu-item-header">
+                        <h3 class="menu-item-name">Couscous au Poisson</h3>
+                        <span class="menu-item-price">35.000 Dt</span>
+                    </div>
+                    <p class="menu-item-description">Couscous with fish</p>
+                </div>
+                
+                <div class="menu-item">
+                    <div class="menu-item-header">
+                        <h3 class="menu-item-name">Hergma</h3>
+                        <span class="menu-item-price">35.000 Dt</span>
+                    </div>
+                    <p class="menu-item-description">Traditional Tunisian dish</p>
+                </div>
+                
+                <div class="menu-item">
+                    <div class="menu-item-header">
+                        <h3 class="menu-item-name">Ojja Merguez</h3>
+                        <span class="menu-item-price">35.000 Dt</span>
+                    </div>
+                    <p class="menu-item-description">Spicy sausage stew</p>
+                </div>
+                
+                <div class="menu-item">
+                    <div class="menu-item-header">
+                        <h3 class="menu-item-name">Ojja Fruit de Mer</h3>
+                        <span class="menu-item-price">35.000 Dt</span>
+                    </div>
+                    <p class="menu-item-description">Seafood stew</p>
+                </div>
+                
+                <div class="menu-item">
+                    <div class="menu-item-header">
+                        <h3 class="menu-item-name">Akod</h3>
+                        <span class="menu-item-price">42.000 Dt</span>
+                    </div>
+                    <p class="menu-item-description">Traditional lamb dish</p>
+                </div>
+                
+                <div class="menu-item">
+                    <div class="menu-item-header">
+                        <h3 class="menu-item-name">Madfouna</h3>
+                        <span class="menu-item-price">30.000 Dt</span>
+                    </div>
+                    <p class="menu-item-description">Traditional baked dish</p>
+                </div>
+                
+                <div class="menu-item">
+                    <div class="menu-item-header">
+                        <h3 class="menu-item-name">Methawma Lssen</h3>
+                        <span class="menu-item-price">35.000 Dt</span>
+                    </div>
+                    <p class="menu-item-description">Traditional tongue dish</p>
+                </div>
+                
+                <div class="menu-item">
+                    <div class="menu-item-header">
+                        <h3 class="menu-item-name">Kamounía au Poulpe</h3>
+                        <span class="menu-item-price">30.000 Dt</span>
+                    </div>
+                    <p class="menu-item-description">Octopus in cumin sauce</p>
+                </div>
+                
+                <div class="menu-item">
+                    <div class="menu-item-header">
+                        <h3 class="menu-item-name">Kamounía au Viande</h3>
+                        <span class="menu-item-price">52.000 Dt</span>
+                    </div>
+                    <p class="menu-item-description">Meat in cumin sauce</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Viandes -->
+        <section id="viandes" class="menu-category">
+            <h2 class="category-title font-display">Viandes</h2>
+            <div class="menu-grid">
+                <div class="menu-item">
+                    <div class="menu-item-header">
+                        <h3 class="menu-item-name">Filet de boeuf Poêlée sauce au choix</h3>
+                        <span class="menu-item-price">56.000 Dt</span>
+                    </div>
+                    <p class="menu-item-description">Beef fillet with choice of sauce</p>
+                </div>
+                
+                <div class="menu-item">
+                    <div class="menu-item-header">
+                        <h3 class="menu-item-name">Filet de boeuf façon rossini</h3>
+                        <span class="menu-item-price">60.000 Dt</span>
+                    </div>
+                    <p class="menu-item-description">Beef fillet Rossini style with foie gras</p>
+                </div>
+                
+                <div class="menu-item">
+                    <div class="menu-item-header">
+                        <h3 class="menu-item-name">Filet de boeuf sauce soja</h3>
+                        <span class="menu-item-price">54.000 Dt</span>
+                    </div>
+                    <p class="menu-item-description">Beef fillet with soy sauce</p>
+                </div>
+                
+                <div class="menu-item">
+                    <div class="menu-item-header">
+                        <h3 class="menu-item-name">Côt à l'Os</h3>
+                        <span class="menu-item-price">60.000 Dt</span>
+                    </div>
+                    <p class="menu-item-description">Prime rib steak</p>
+                </div>
+                
+                <div class="menu-item">
+                    <div class="menu-item-header">
+                        <h3 class="menu-item-name">Entrecôte</h3>
+                        <span class="menu-item-price">52.000 Dt</span>
+                    </div>
+                    <p class="menu-item-description">Ribeye steak</p>
+                </div>
+                
+                <div class="menu-item">
+                    <div class="menu-item-header">
+                        <h3 class="menu-item-name">Foie de veau grillé</h3>
+                        <span class="menu-item-price">45.000 Dt</span>
+                    </div>
+                    <p class="menu-item-description">Grilled calf liver</p>
+                </div>
+                
+                <div class="menu-item">
+                    <div class="menu-item-header">
+                        <h3 class="menu-item-name">Émincé de boeuf à la crème de truffe</h3>
+                        <span class="menu-item-price">45.000 Dt</span>
+                    </div>
+                    <p class="menu-item-description">Sliced beef with truffle cream</p>
+                </div>
+                
+                <div class="menu-item">
+                    <div class="menu-item-header">
+                        <h3 class="menu-item-name">Émincé de boeuf à l'estragon</h3>
+                        <span class="menu-item-price">45.000 Dt</span>
+                    </div>
+                    <p class="menu-item-description">Sliced beef with tarragon</p>
+                </div>
+                
+                <div class="menu-item">
+                    <div class="menu-item-header">
+                        <h3 class="menu-item-name">Côtelettes d'agneau</h3>
+                        <span class="menu-item-price">45.000 Dt</span>
+                    </div>
+                    <p class="menu-item-description">Lamb chops</p>
+                </div>
+                
+                <div class="menu-item">
+                    <div class="menu-item-header">
+                        <h3 class="menu-item-name">Souris d'agneau</h3>
+                        <span class="menu-item-price">60.000 Dt</span>
+                    </div>
+                    <p class="menu-item-description">Lamb shank</p>
+                </div>
+                
+                <div class="menu-item">
+                    <div class="menu-item-header">
+                        <h3 class="menu-item-name">Grillade Mixte</h3>
+                        <span class="menu-item-price">48.000 Dt</span>
+                    </div>
+                    <p class="menu-item-description">Mixed grill platter</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Poissons -->
+        <section id="poissons" class="menu-category">
+            <h2 class="category-title font-display">Poissons</h2>
+            <div class="menu-grid">
+                <div class="menu-item">
+                    <div class="menu-item-header">
+                        <h3 class="menu-item-name">Filet de loup sauce moutarde</h3>
+                        <span class="menu-item-price">38.000 Dt</span>
+                    </div>
+                    <p class="menu-item-description">Sea bass fillet with mustard sauce</p>
+                </div>
+                
+                <div class="menu-item">
+                    <div class="menu-item-header">
+                        <h3 class="menu-item-name">Dorade farcie au crevette et légumes</h3>
+                        <span class="menu-item-price">42.000 Dt</span>
+                    </div>
+                    <p class="menu-item-description">Stuffed sea bream with shrimp and vegetables</p>
+                </div>
+                
+                <div class="menu-item special-item">
+                    <div class="special-badge">Premium</div>
+                    <div class="menu-item-header">
+                        <h3 class="menu-item-name">Sélection de fruit de mer</h3>
+                        <span class="menu-item-price">180.000 Dt</span>
+                    </div>
+                    <p class="menu-item-description">Seafood selection platter</p>
+                </div>
+                
+                <div class="menu-item">
+                    <div class="menu-item-header">
+                        <h3 class="menu-item-name">Crevette royale grillée 100 g</h3>
+                        <span class="menu-item-price">22.000 Dt</span>
+                    </div>
+                    <p class="menu-item-description">Grilled royal shrimp (per 100g)</p>
+                </div>
+                
+                <div class="menu-item">
+                    <div class="menu-item-header">
+                        <h3 class="menu-item-name">Calamar grillée 100 g</h3>
+                        <span class="menu-item-price">16.000 Dt</span>
+                    </div>
+                    <p class="menu-item-description">Grilled calamari (per 100g)</p>
+                </div>
+                
+                <div class="menu-item">
+                    <div class="menu-item-header">
+                        <h3 class="menu-item-name">Poisson sauvage 100 g</h3>
+                        <span class="menu-item-price">18.000 Dt</span>
+                    </div>
+                    <p class="menu-item-description">Wild fish (per 100g)</p>
+                </div>
+                
+                <div class="menu-item">
+                    <div class="menu-item-header">
+                        <h3 class="menu-item-name">Poisson Elevage 100 g</h3>
+                        <span class="menu-item-price">12.000 Dt</span>
+                    </div>
+                    <p class="menu-item-description">Farmed fish (per 100g)</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Boissons -->
+        <section id="boissons" class="menu-category">
+            <div class="beverages-section">
+                <div class="beverages-icon">
+                    <i class="fas fa-wine-glass-alt"></i>
+                </div>
+                <h2 class="beverages-title">Beverages</h2>
+                <p class="beverages-text">
+                    Please ask our staff for the extensive wine and drinks menu. 
+                    We offer a carefully curated selection of wines, cocktails, and beverages 
+                    to complement your dining experience.
+                </p>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container mx-auto px-6">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>El Pacha Restaurant</h3>
+                    <p>A Culinary Experience in Sousse</p>
+                    <p>RJQM+494, Sousse</p>
+                    <p>Phone: +216 23 553 443</p>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Opening Hours</h3>
+                    <p>Monday: 10 AM – 11:30 PM</p>
+                    <p>Tuesday - Thursday: 10 AM – 12 AM</p>
+                    <p>Friday: 10 AM – 11:30 PM</p>
+                    <p>Saturday: 10 AM – 12 AM</p>
+                    <p>Sunday: 11:30 AM – 12 AM</p>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Connect With Us</h3>
+                    <a href="https://www.facebook.com/RestaurantleBecha/" target="_blank">
+                        <i class="fab fa-facebook"></i> Facebook
+                    </a>
+                    <a href="contact.html">Contact Information</a>
+                    <a href="reservation.html">Make a Reservation</a>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2024 El Pacha Restaurant. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="main.js"></script>
+</body>
+</html>
